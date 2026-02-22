@@ -446,10 +446,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
     </div>
     <div class="roulette-table">
       <div class="roulette-wheel-area">
-        <div class="roulette-wheel" id="roulette-wheel">
-          <div class="wheel-inner" id="wheel-inner"></div>
-          <div class="wheel-ball" id="wheel-ball"></div>
-        </div>
+        <div class="roulette-wheel" id="roulette-wheel"></div>
         <div class="roulette-result" id="roulette-result"></div>
         <div class="roulette-history">
           <div class="history-label">Last Numbers</div>

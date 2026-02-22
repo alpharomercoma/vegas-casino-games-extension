@@ -1,6 +1,7 @@
 // ========================================
 // LAS VEGAS GAMES - ROULETTE
 // European & American Roulette
+// Realistic spinning wheel with ball physics
 // ========================================
 
 (function() {
@@ -8,17 +9,28 @@
 
   const RED_NUMBERS = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
 
+  // European wheel order (single zero)
+  const EUROPEAN_WHEEL = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+  // American wheel order (double zero)
+  const AMERICAN_WHEEL = [0,28,9,26,30,11,7,20,32,17,5,22,34,15,3,24,36,13,1,37,27,10,25,29,12,8,19,31,18,6,21,33,16,4,23,35,14,2];
+
   let rouletteType = 'european';
-  let bets = {}; // { betKey: amount }
-  let lastBets = {}; // for repeat bet
+  let bets = {};
+  let lastBets = {};
   let chipValue = 5;
   let spinning = false;
   let history = [];
   let lastWinNumber = null;
+  let currentWheelRotation = 0;
+  let currentBallRotation = 0;
+
+  function getWheelOrder() {
+    return rouletteType === 'american' ? AMERICAN_WHEEL : EUROPEAN_WHEEL;
+  }
 
   function getNumbers() {
     if (rouletteType === 'american') {
-      return [0, 37, ...Array.from({length: 36}, (_, i) => i + 1)]; // 37 = 00
+      return [0, 37, ...Array.from({length: 36}, (_, i) => i + 1)];
     }
     return [0, ...Array.from({length: 36}, (_, i) => i + 1)];
   }
@@ -41,26 +53,54 @@
     return Object.values(bets).reduce((a, b) => a + b, 0);
   }
 
+  // --- Wheel Rendering ---
+  function renderWheel() {
+    const wheel = document.getElementById('roulette-wheel');
+    const wheelOrder = getWheelOrder();
+    const numPockets = wheelOrder.length;
+    const pocketAngle = 360 / numPockets;
+
+    // Build wheel pockets SVG-style using divs
+    let pocketsHTML = '';
+    for (let i = 0; i < numPockets; i++) {
+      const num = wheelOrder[i];
+      const color = getColor(num);
+      const angle = i * pocketAngle;
+      const label = displayNumber(num);
+      pocketsHTML += `<div class="wheel-pocket pocket-${color}" style="transform: rotate(${angle}deg);">
+        <span class="pocket-number" style="transform: rotate(${90}deg);">${label}</span>
+      </div>`;
+    }
+
+    wheel.innerHTML = `
+      <div class="wheel-outer-ring" id="wheel-rotor" style="transform: rotate(${currentWheelRotation}deg);">
+        <div class="wheel-pockets">${pocketsHTML}</div>
+      </div>
+      <div class="wheel-center-hub">
+        <div class="wheel-center-cap"></div>
+      </div>
+      <div class="wheel-ball-track">
+        <div class="wheel-ball" id="wheel-ball" style="transform: rotate(${currentBallRotation}deg);"></div>
+      </div>
+      <div class="wheel-result-display" id="wheel-result-display"></div>
+    `;
+  }
+
+  function getAngleForNumber(num) {
+    const wheelOrder = getWheelOrder();
+    const idx = wheelOrder.indexOf(num);
+    if (idx === -1) return 0;
+    return (idx / wheelOrder.length) * 360;
+  }
+
   // --- Board Rendering ---
   function renderBoard() {
     const board = document.getElementById('roulette-board');
     board.innerHTML = '';
     const isAmerican = rouletteType === 'american';
 
-    // Zero(s)
     const zeroCell = createCell('0', 'rb-green rb-zero', 'straight_0');
     board.appendChild(zeroCell);
-
-    if (isAmerican) {
-      // In American roulette, we need a different layout
-      // For simplicity, show 00 as a separate cell
-    }
-
-    // Number grid: 3 rows x 12 columns
-    // Numbers go: 1,2,3 in first column; 4,5,6 in second; etc.
-    // Row 1 (top): 3,6,9,...,36
-    // Row 2 (mid): 2,5,8,...,35
-    // Row 3 (bot): 1,4,7,...,34
 
     for (let row = 0; row < 3; row++) {
       for (let col = 0; col < 12; col++) {
@@ -72,20 +112,17 @@
       }
     }
 
-    // Add 00 for American (below the zero)
     if (isAmerican) {
       const ooCell = createCell('00', 'rb-green', 'straight_37');
       board.appendChild(ooCell);
     }
 
-    // Column bets
     const colLabels = ['2:1', '2:1', '2:1'];
     for (let i = 0; i < 3; i++) {
       const cell = createCell(colLabels[i], 'rb-outside rb-col', 'column_' + (3 - i));
       board.appendChild(cell);
     }
 
-    // Outside bets row 1: 1st 12, 2nd 12, 3rd 12
     const dozens = [
       { label: '1st 12', key: 'dozen_1' },
       { label: '2nd 12', key: 'dozen_2' },
@@ -96,7 +133,6 @@
       board.appendChild(cell);
     }
 
-    // Outside bets row 2
     const outsides = [
       { label: '1-18', key: 'low' },
       { label: 'EVEN', key: 'even' },
@@ -106,24 +142,20 @@
       { label: '19-36', key: 'high' }
     ];
     for (const o of outsides) {
-      const colSpan = 'grid-column: span 2';
       const cell = createCell(o.label, 'rb-outside ' + (o.cls || ''), o.key);
-      cell.style.cssText = colSpan;
+      cell.style.cssText = 'grid-column: span 2';
       board.appendChild(cell);
     }
 
-    // Fix grid to handle the zero spanning
     board.style.gridTemplateColumns = `minmax(20px, 0.7fr) repeat(12, 1fr) auto`;
     board.style.gridTemplateRows = 'repeat(3, 1fr) auto auto';
 
-    // Position zero to span 3 rows
     const zeroEl = board.querySelector('[data-bet="straight_0"]');
     if (zeroEl) {
       zeroEl.style.gridRow = '1 / 4';
       zeroEl.style.gridColumn = '1';
     }
 
-    // Position number cells in grid
     const numberCells = board.querySelectorAll('[data-bet^="straight_"]');
     numberCells.forEach(cell => {
       const key = cell.dataset.bet;
@@ -135,21 +167,18 @@
       cell.style.gridColumn = String(col);
     });
 
-    // Position column bets
     const colCells = board.querySelectorAll('[data-bet^="column_"]');
     colCells.forEach((cell, i) => {
       cell.style.gridRow = String(i + 1);
       cell.style.gridColumn = '14';
     });
 
-    // Position dozen bets
     const dozenCells = board.querySelectorAll('[data-bet^="dozen_"]');
     dozenCells.forEach((cell, i) => {
       cell.style.gridRow = '4';
       cell.style.gridColumn = `${2 + i * 4} / ${6 + i * 4}`;
     });
 
-    // Position outside bets
     const outsideBetKeys = ['low', 'even', 'red', 'black', 'odd', 'high'];
     outsideBetKeys.forEach((key, i) => {
       const cell = board.querySelector(`[data-bet="${key}"]`);
@@ -159,7 +188,6 @@
       }
     });
 
-    // American 00
     if (isAmerican) {
       const ooEl = board.querySelector('[data-bet="straight_37"]');
       if (ooEl) {
@@ -192,7 +220,6 @@
   }
 
   function updateBetChips() {
-    // Clear old bet indicators
     document.querySelectorAll('.cell-bet').forEach(el => el.remove());
     document.querySelectorAll('.rb-cell').forEach(el => el.classList.remove('has-bet'));
 
@@ -213,32 +240,23 @@
   // --- Bet Resolution ---
   function getWinningBets(number) {
     const winning = new Set();
-
-    // Straight bet
     winning.add('straight_' + number);
 
-    if (number === 0 || number === 37) {
-      return winning;
-    }
+    if (number === 0 || number === 37) return winning;
 
-    // Color
     if (isRed(number)) winning.add('red');
     else winning.add('black');
 
-    // Even/Odd
     if (number % 2 === 0) winning.add('even');
     else winning.add('odd');
 
-    // Low/High
     if (number >= 1 && number <= 18) winning.add('low');
     else winning.add('high');
 
-    // Dozens
     if (number >= 1 && number <= 12) winning.add('dozen_1');
     else if (number >= 13 && number <= 24) winning.add('dozen_2');
     else winning.add('dozen_3');
 
-    // Columns
     const colNum = ((number - 1) % 3) + 1;
     winning.add('column_' + colNum);
 
@@ -248,8 +266,77 @@
   function getPayoutMultiplier(betKey) {
     if (betKey.startsWith('straight_')) return 35;
     if (betKey.startsWith('dozen_') || betKey.startsWith('column_')) return 2;
-    // red, black, even, odd, low, high
     return 1;
+  }
+
+  // --- Realistic Spin Animation ---
+  function animateWheelSpin(winNumber) {
+    return new Promise(resolve => {
+      const rotor = document.getElementById('wheel-rotor');
+      const ball = document.getElementById('wheel-ball');
+      const resultDisplay = document.getElementById('wheel-result-display');
+
+      if (!rotor || !ball) { resolve(); return; }
+
+      resultDisplay.textContent = '';
+      resultDisplay.className = 'wheel-result-display';
+
+      // Calculate target angle for the winning number
+      const targetNumberAngle = getAngleForNumber(winNumber);
+
+      // Wheel spins clockwise, ball spins counter-clockwise (relative)
+      // Total spin: several full rotations + land on the correct pocket
+      const wheelFullRotations = 3 + Math.floor(Math.random() * 3); // 3-5 full rotations
+      const ballFullRotations = 5 + Math.floor(Math.random() * 4); // 5-8 full rotations (opposite)
+
+      // Wheel target: spin CW, end so that the target pocket aligns with the ball at top
+      const wheelEndAngle = currentWheelRotation + (wheelFullRotations * 360) + (360 - targetNumberAngle);
+      // Ball target: spin CCW relative, land at the top (0deg)
+      const ballEndAngle = currentBallRotation - (ballFullRotations * 360);
+
+      const spinDuration = 4000 + Math.random() * 1500; // 4-5.5 seconds
+
+      // Apply CSS transition for smooth easing
+      rotor.style.transition = `transform ${spinDuration}ms cubic-bezier(0.17, 0.67, 0.12, 0.99)`;
+      ball.style.transition = `transform ${spinDuration}ms cubic-bezier(0.17, 0.67, 0.12, 0.99)`;
+
+      // Start the spin
+      rotor.style.transform = `rotate(${wheelEndAngle}deg)`;
+      ball.style.transform = `rotate(${ballEndAngle}deg)`;
+
+      // Ball bouncing effect near the end
+      ball.classList.add('ball-spinning');
+
+      setTimeout(() => {
+        ball.classList.remove('ball-spinning');
+        ball.classList.add('ball-landed');
+
+        // Update stored rotations (normalized)
+        currentWheelRotation = wheelEndAngle % 360;
+        currentBallRotation = ballEndAngle % 360;
+
+        // Show result on wheel
+        const winColor = getColor(winNumber);
+        resultDisplay.textContent = displayNumber(winNumber);
+        resultDisplay.className = 'wheel-result-display result-show result-' + winColor;
+
+        // Remove transitions so next spin starts cleanly
+        setTimeout(() => {
+          rotor.style.transition = 'none';
+          ball.style.transition = 'none';
+          rotor.style.transform = `rotate(${currentWheelRotation}deg)`;
+          ball.style.transform = `rotate(${currentBallRotation}deg)`;
+          ball.classList.remove('ball-landed');
+          // Re-enable transition after reset
+          setTimeout(() => {
+            rotor.style.transition = '';
+            ball.style.transition = '';
+          }, 50);
+        }, 500);
+
+        resolve();
+      }, spinDuration + 200);
+    });
   }
 
   async function spinWheel() {
@@ -267,24 +354,15 @@
 
     VegasAudio.SFX.rouletteSpin();
 
-    // Animate wheel
-    const wheelInner = document.getElementById('wheel-inner');
-    wheelInner.classList.add('spinning');
-    wheelInner.className = 'wheel-inner spinning';
-    wheelInner.textContent = '';
-
     // Determine result
     const numbers = getNumbers();
     const winNumber = numbers[Math.floor(Math.random() * numbers.length)];
     const winColor = getColor(winNumber);
 
-    // Spin animation duration
-    await delay(2000 + Math.random() * 1000);
+    // Animate the realistic wheel spin
+    await animateWheelSpin(winNumber);
 
     VegasAudio.SFX.rouletteBall();
-    wheelInner.classList.remove('spinning');
-    wheelInner.textContent = displayNumber(winNumber);
-    wheelInner.className = 'wheel-inner num-' + winColor;
 
     // Calculate winnings
     const winningBetKeys = getWinningBets(winNumber);
@@ -293,7 +371,7 @@
     for (const [key, amount] of Object.entries(bets)) {
       if (winningBetKeys.has(key)) {
         const multiplier = getPayoutMultiplier(key);
-        totalWin += amount * (multiplier + 1); // bet back + payout
+        totalWin += amount * (multiplier + 1);
       }
     }
 
@@ -324,7 +402,6 @@
     window.VegasMain.updateBalanceDisplay();
     lastWinNumber = winNumber;
 
-    // Save bets for repeat, then clear
     lastBets = { ...bets };
     bets = {};
     updateBetChips();
@@ -341,10 +418,6 @@
     }).join('');
   }
 
-  function delay(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-
   function init(settings) {
     rouletteType = settings.rouletteType || 'european';
     bets = {};
@@ -352,13 +425,14 @@
     history = [];
     spinning = false;
     chipValue = 5;
+    currentWheelRotation = Math.random() * 360;
+    currentBallRotation = Math.random() * 360;
 
+    renderWheel();
     renderBoard();
     renderHistory();
     updateBetChips();
 
-    document.getElementById('wheel-inner').textContent = '';
-    document.getElementById('wheel-inner').className = 'wheel-inner';
     document.getElementById('roulette-result').textContent = '';
 
     // Chip selector
@@ -370,7 +444,6 @@
       };
     });
 
-    // Set default active chip
     const defaultChip = document.querySelector('#screen-roulette .chip-btn[data-value="5"]');
     if (defaultChip) defaultChip.classList.add('active');
 
@@ -380,8 +453,6 @@
       updateBetChips();
       document.getElementById('roulette-result').textContent = '';
       document.querySelectorAll('.rb-cell').forEach(el => el.classList.remove('winning-cell'));
-      document.getElementById('wheel-inner').textContent = '';
-      document.getElementById('wheel-inner').className = 'wheel-inner';
     };
 
     document.getElementById('roulette-spin').onclick = spinWheel;

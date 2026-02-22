@@ -1154,37 +1154,147 @@ body {
 }
 
 .roulette-wheel {
-  width: clamp(120px, 35vw, 200px);
-  height: clamp(120px, 35vw, 200px);
+  width: clamp(150px, 42vw, 230px);
+  height: clamp(150px, 42vw, 230px);
   border-radius: 50%;
-  background: radial-gradient(circle, #1a1a1a 30%, #333 60%, var(--mahogany) 90%, #2c1503 100%);
-  border: 4px solid var(--gold);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.6), inset 0 0 20px rgba(0,0,0,0.4);
+  background: radial-gradient(circle, #0a0a0a 20%, #1a1a1a 40%, #333 70%, #5c2e0a 90%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.7), inset 0 0 30px rgba(0,0,0,0.5), 0 0 0 2px rgba(212,175,55,0.3);
+  overflow: hidden;
 }
 
-.wheel-inner {
-  width: 75%;
-  height: 75%;
+.wheel-outer-ring {
+  position: absolute;
+  inset: 4px;
   border-radius: 50%;
-  background: radial-gradient(circle, #222, #111);
-  border: 2px solid #555;
+  will-change: transform;
+}
+
+.wheel-pockets {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.wheel-pocket {
+  position: absolute;
+  width: 50%;
+  height: 2px;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 50%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 2px;
+}
+
+.wheel-pocket .pocket-number {
+  font-size: clamp(5px, 1.5vw, 7px);
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 2px rgba(0,0,0,0.8);
+  display: block;
+  width: 14px;
+  height: 10px;
+  line-height: 10px;
+  text-align: center;
+  border-radius: 1px;
+}
+
+.wheel-pocket.pocket-red .pocket-number { background: #c41e3a; }
+.wheel-pocket.pocket-black .pocket-number { background: #1a1a2e; }
+.wheel-pocket.pocket-green .pocket-number { background: #006b3c; }
+
+.wheel-center-hub {
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a2a2a 0%, #1a1a1a 60%, #111 100%);
+  border: 2px solid #444;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(20px, 6vw, 32px);
-  font-weight: 900;
-  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
 }
 
-/* wheelSpin animation replaced by wheelSpinEnhanced below */
+.wheel-center-cap {
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold) 0%, #8b6914 100%);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
 
-.wheel-inner.num-red { color: #ff3333; text-shadow: 0 0 10px rgba(255,0,0,0.5); }
-.wheel-inner.num-black { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
-.wheel-inner.num-green { color: #4caf50; text-shadow: 0 0 10px rgba(76,175,80,0.5); }
+.wheel-ball-track {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+}
+
+.wheel-ball {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 30% 30%, #fff, #ccc, #999);
+  border-radius: 50%;
+  top: 2px;
+  left: 50%;
+  margin-left: -4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.6), inset 0 -1px 2px rgba(0,0,0,0.2);
+  will-change: transform;
+}
+
+.wheel-ball.ball-spinning {
+  filter: blur(0.5px);
+}
+
+.wheel-ball.ball-landed {
+  filter: none;
+  animation: ballSettle 0.4s ease-out;
+}
+
+@keyframes ballSettle {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-3px); }
+  60% { transform: translateY(1px); }
+  100% { transform: translateY(0); }
+}
+
+.wheel-result-display {
+  position: absolute;
+  z-index: 4;
+  font-size: clamp(18px, 5vw, 28px);
+  font-weight: 900;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  pointer-events: none;
+}
+
+.wheel-result-display.result-show {
+  opacity: 1;
+  animation: resultPop 0.5s ease-out;
+}
+
+.wheel-result-display.result-red { color: #ff3333; }
+.wheel-result-display.result-black { color: #ffffff; }
+.wheel-result-display.result-green { color: #4caf50; }
+
+@keyframes resultPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
 
 .roulette-result {
   font-size: 14px;
@@ -1526,17 +1636,6 @@ body {
   box-shadow: inset 0 8px 16px rgba(0,0,0,0.5), inset 0 -8px 16px rgba(0,0,0,0.5);
 }
 
-/* Roulette wheel enhanced spin */
-@keyframes wheelSpinEnhanced {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.wheel-inner.spinning {
-  animation: wheelSpinEnhanced 0.4s linear infinite;
-  box-shadow: inset 0 0 20px rgba(255,255,255,0.1);
-}
-
 /* History number appear */
 @keyframes historyPop {
   0% { transform: scale(0); opacity: 0; }
@@ -1695,12 +1794,6 @@ body {
 .history-num.h-red { background: #c41e3a; }
 .history-num.h-black { background: #1a1a2e; border: 1px solid #333; }
 .history-num.h-green { background: #006b3c; }
-
-/* Roulette wheel - more authentic */
-.roulette-wheel {
-  background: radial-gradient(circle, #0a0a0a 25%, #1a1a1a 35%, #2a2a2a 50%, #5c2e0a 85%, #3d1f07 95%, #2c1503 100%);
-  box-shadow: 0 4px 24px rgba(0,0,0,0.7), inset 0 0 30px rgba(0,0,0,0.5), 0 0 0 2px rgba(212,175,55,0.3);
-}
 
 /* Slots - neon Vegas atmosphere */
 .slots-marquee {
