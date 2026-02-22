@@ -758,6 +758,44 @@ body {
   text-align: center;
 }
 
+/* Poker animations */
+@keyframes pokerDealIn {
+  0% { opacity: 0; transform: translateY(-30px) scale(0.6); }
+  70% { opacity: 1; transform: translateY(3px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.poker-deal-anim {
+  animation: pokerDealIn 0.35s ease-out both;
+}
+
+.poker-deal-anim:nth-child(2) { animation-delay: 0.08s; }
+.poker-deal-anim:nth-child(3) { animation-delay: 0.16s; }
+.poker-deal-anim:nth-child(4) { animation-delay: 0.24s; }
+.poker-deal-anim:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes pokerActionPop {
+  0% { opacity: 0; transform: translateY(4px) scale(0.8); }
+  50% { opacity: 1; transform: translateY(-2px) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.poker-action-anim {
+  animation: pokerActionPop 0.35s ease-out;
+  color: var(--gold-light) !important;
+  font-weight: 700;
+}
+
+@keyframes potPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); color: #fff; }
+  100% { transform: scale(1); }
+}
+
+.poker-pot-anim {
+  animation: potPulse 0.4s ease-out;
+}
+
 #poker-result-text {
   font-size: 14px;
   font-weight: 700;

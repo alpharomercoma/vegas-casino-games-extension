@@ -50,13 +50,14 @@
 
   function drawCard() { return deck.pop(); }
 
-  function renderCard(card, faceDown, small) {
+  function renderCard(card, faceDown, small, animated) {
+    const animCls = animated ? ' poker-deal-anim' : '';
     if (faceDown) {
-      return `<div class="playing-card face-down ${small ? 'card-small' : ''}"><span class="card-rank"></span><span class="card-suit"></span></div>`;
+      return `<div class="playing-card face-down ${small ? 'card-small' : ''}${animCls}"><span class="card-rank"></span><span class="card-suit"></span></div>`;
     }
     const color = SUIT_COLORS[card.suit];
     const cls = small ? 'card-small' : '';
-    return `<div class="playing-card card-${color} ${cls}">
+    return `<div class="playing-card card-${color} ${cls}${animCls}">
       <span class="card-corner">${card.rank}<br>${card.suit}</span>
       <span class="card-rank">${card.rank}</span>
       <span class="card-suit">${card.suit}</span>
@@ -269,27 +270,41 @@
       if (opp.folded || stage === 'prestart') {
         cardsEl.innerHTML = '';
       } else if (stage === 'showdown' && !opp.folded) {
-        cardsEl.innerHTML = opp.cards.map(c => renderCard(c, false, true)).join('');
+        cardsEl.innerHTML = opp.cards.map(c => renderCard(c, false, true, true)).join('');
       } else if (opp.cards.length > 0) {
-        cardsEl.innerHTML = opp.cards.map(() => renderCard(null, true, true)).join('');
+        cardsEl.innerHTML = opp.cards.map(() => renderCard(null, true, true, true)).join('');
       }
 
       el.querySelector('.seat-chips').textContent = '$' + opp.chips;
-      el.querySelector('.seat-action').textContent = opp.lastAction || '';
+      const actionEl = el.querySelector('.seat-action');
+      const prevAction = actionEl.textContent;
+      actionEl.textContent = opp.lastAction || '';
+      if (opp.lastAction && opp.lastAction !== prevAction) {
+        actionEl.classList.remove('poker-action-anim');
+        void actionEl.offsetWidth;
+        actionEl.classList.add('poker-action-anim');
+      }
     }
 
     // Community cards
     const commEl = document.getElementById('poker-community-cards');
-    commEl.innerHTML = communityCards.map(c => renderCard(c, false)).join('');
+    commEl.innerHTML = communityCards.map(c => renderCard(c, false, false, true)).join('');
 
     // Pot
-    document.getElementById('poker-pot').textContent = pot;
+    const potEl = document.getElementById('poker-pot');
+    const prevPot = potEl.textContent;
+    potEl.textContent = pot;
+    if (String(pot) !== prevPot && pot > 0) {
+      potEl.parentElement.classList.remove('poker-pot-anim');
+      void potEl.parentElement.offsetWidth;
+      potEl.parentElement.classList.add('poker-pot-anim');
+    }
 
     // Player
     const player = players[0];
     const playerCardsEl = document.getElementById('poker-player-cards');
     if (player.cards.length > 0 && !player.folded) {
-      playerCardsEl.innerHTML = player.cards.map(c => renderCard(c, false)).join('');
+      playerCardsEl.innerHTML = player.cards.map(c => renderCard(c, false, false, true)).join('');
     } else {
       playerCardsEl.innerHTML = '';
     }
