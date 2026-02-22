@@ -59,6 +59,7 @@ function setupWebviewMessageHandler(webview: vscode.Webview, context: vscode.Ext
             rouletteType: config.get('rouletteType', 'european'),
             blackjackDecks: config.get('blackjackDecks', 6),
             pokerDifficulty: config.get('pokerDifficulty', 'normal'),
+            slotsDisplayMode: config.get('slotsDisplayMode', 'sequential'),
             theme: config.get('theme', 'classic'),
             autoSaveBalance: config.get('autoSaveBalance', true)
           }
@@ -238,6 +239,13 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
           <option value="easy">Easy</option>
           <option value="normal" selected>Normal</option>
           <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">Slots Display</label>
+        <select id="setting-slots-mode" class="setting-select">
+          <option value="sequential">One by One</option>
+          <option value="instant">All at Once</option>
         </select>
       </div>
     </div>

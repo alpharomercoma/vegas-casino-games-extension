@@ -192,6 +192,10 @@
     document.getElementById('setting-poker-diff').addEventListener('change', function() {
       settings.pokerDifficulty = this.value;
     });
+
+    document.getElementById('setting-slots-mode').addEventListener('change', function() {
+      settings.slotsDisplayMode = this.value;
+    });
   }
 
   // --- Message Handler ---
@@ -216,6 +220,9 @@
         document.getElementById('setting-roulette-type').value = settings.rouletteType;
         document.getElementById('setting-bj-decks').value = settings.blackjackDecks;
         document.getElementById('setting-poker-diff').value = settings.pokerDifficulty;
+        if (settings.slotsDisplayMode) {
+          document.getElementById('setting-slots-mode').value = settings.slotsDisplayMode;
+        }
         break;
 
       case 'balance':

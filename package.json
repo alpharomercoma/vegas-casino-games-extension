@@ -115,6 +115,19 @@
           ],
           "description": "AI difficulty for Texas Hold'em"
         },
+        "vegasGames.slotsDisplayMode": {
+          "type": "string",
+          "default": "sequential",
+          "enum": [
+            "sequential",
+            "instant"
+          ],
+          "enumDescriptions": [
+            "Reels stop one by one (classic)",
+            "All reels stop at once (fast)"
+          ],
+          "description": "How slot reels display results"
+        },
         "vegasGames.theme": {
           "type": "string",
           "default": "classic",

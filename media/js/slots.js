@@ -31,6 +31,7 @@
   let spinning = false;
   let bet = 1;
   let betIndex = 0;
+  let displayMode = 'sequential'; // 'sequential' or 'instant'
 
   function buildWeightedPool() {
     const pool = [];
@@ -158,14 +159,26 @@
       Math.floor(Math.random() * REEL_LENGTH)
     );
 
-    // Animate each reel stopping sequentially
-    for (let r = 0; r < NUM_REELS; r++) {
-      const spinCycles = 8 + r * 4; // More spins for later reels
-      const totalSteps = spinCycles + targetPositions[r];
-
-      await animateReel(r, totalSteps);
+    if (displayMode === 'instant') {
+      // All reels spin and stop together
+      const spinPromises = [];
+      for (let r = 0; r < NUM_REELS; r++) {
+        const spinCycles = 10 + Math.floor(Math.random() * 4);
+        const totalSteps = spinCycles + targetPositions[r];
+        spinPromises.push(animateReel(r, totalSteps));
+      }
+      await Promise.all(spinPromises);
       VegasAudio.SFX.slotStop();
-      await delay(150);
+    } else {
+      // Sequential: reels stop one by one (classic)
+      for (let r = 0; r < NUM_REELS; r++) {
+        const spinCycles = 8 + r * 4;
+        const totalSteps = spinCycles + targetPositions[r];
+
+        await animateReel(r, totalSteps);
+        VegasAudio.SFX.slotStop();
+        await delay(150);
+      }
     }
 
     currentPositions = [...targetPositions];
@@ -246,7 +259,8 @@
     </div>`;
   }
 
-  function init() {
+  function init(settings) {
+    displayMode = (settings && settings.slotsDisplayMode) || 'sequential';
     initReels();
     renderReels();
     updateBetDisplay();
