@@ -128,6 +128,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   const slotsUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'slots.js'));
   const rouletteUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'roulette.js'));
   const paigowUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'paigow.js'));
+  const crapsUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'craps.js'));
   const mainUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'main.js'));
 
   return `<!DOCTYPE html>
@@ -180,6 +181,11 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
         <div class="game-card-icon">&#127136;</div>
         <div class="game-card-title">Pai Gow Poker</div>
         <div class="game-card-desc">Face Up 7-card split</div>
+      </button>
+      <button class="game-card" data-game="craps">
+        <div class="game-card-icon">&#127922;</div>
+        <div class="game-card-title">Craps</div>
+        <div class="game-card-desc">Roll the dice</div>
       </button>
     </div>
     <div class="lobby-footer">
@@ -543,6 +549,104 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
     </div>
   </div>
 
+  <!-- CRAPS SCREEN -->
+  <div id="screen-craps" class="screen game-screen">
+    <div class="screen-header">
+      <button class="btn-back" data-target="lobby">&#8592; Lobby</button>
+      <h2>Craps</h2><button class="btn-help" data-game="craps" title="How to Play">?</button>
+      <div class="header-balance">$<span class="hb-amount">1000</span></div>
+    </div>
+    <div class="craps-table">
+      <div class="craps-point-bar">
+        <span class="craps-point-marker" id="craps-point">OFF</span>
+      </div>
+      <div class="craps-dice-area">
+        <span class="craps-die" id="craps-die-1">&#9856;</span>
+        <span class="craps-die" id="craps-die-2">&#9856;</span>
+      </div>
+      <div class="craps-status" id="craps-status"></div>
+      <div class="craps-board">
+        <div class="craps-board-row">
+          <div class="craps-zone" data-bet="pass">
+            <div class="craps-zone-label">PASS LINE</div>
+            <div class="craps-bet-amt" id="craps-bet-pass"></div>
+          </div>
+          <div class="craps-zone" data-bet="dontpass">
+            <div class="craps-zone-label">DON'T PASS</div>
+            <div class="craps-bet-amt" id="craps-bet-dontpass"></div>
+          </div>
+        </div>
+        <div class="craps-board-row">
+          <div class="craps-zone" data-bet="come">
+            <div class="craps-zone-label">COME</div>
+            <div class="craps-bet-amt" id="craps-bet-come"></div>
+          </div>
+          <div class="craps-zone" data-bet="dontcome">
+            <div class="craps-zone-label">DON'T COME</div>
+            <div class="craps-bet-amt" id="craps-bet-dontcome"></div>
+          </div>
+        </div>
+        <div class="craps-board-row craps-place-row">
+          <div class="craps-zone craps-place" data-bet="place4">
+            <div class="craps-zone-label">4</div>
+            <div class="craps-bet-amt" id="craps-bet-place4"></div>
+          </div>
+          <div class="craps-zone craps-place" data-bet="place5">
+            <div class="craps-zone-label">5</div>
+            <div class="craps-bet-amt" id="craps-bet-place5"></div>
+          </div>
+          <div class="craps-zone craps-place" data-bet="place6">
+            <div class="craps-zone-label">6</div>
+            <div class="craps-bet-amt" id="craps-bet-place6"></div>
+          </div>
+          <div class="craps-zone craps-place" data-bet="place8">
+            <div class="craps-zone-label">8</div>
+            <div class="craps-bet-amt" id="craps-bet-place8"></div>
+          </div>
+          <div class="craps-zone craps-place" data-bet="place9">
+            <div class="craps-zone-label">9</div>
+            <div class="craps-bet-amt" id="craps-bet-place9"></div>
+          </div>
+          <div class="craps-zone craps-place" data-bet="place10">
+            <div class="craps-zone-label">10</div>
+            <div class="craps-bet-amt" id="craps-bet-place10"></div>
+          </div>
+        </div>
+        <div class="craps-board-row">
+          <div class="craps-zone" data-bet="field">
+            <div class="craps-zone-label">FIELD</div>
+            <div class="craps-zone-sub">2 pays 2:1 &bull; 12 pays 3:1</div>
+            <div class="craps-bet-amt" id="craps-bet-field"></div>
+          </div>
+        </div>
+        <div class="craps-board-row">
+          <div class="craps-zone craps-prop" data-bet="any7">
+            <div class="craps-zone-label">ANY 7</div>
+            <div class="craps-zone-sub">4:1</div>
+            <div class="craps-bet-amt" id="craps-bet-any7"></div>
+          </div>
+          <div class="craps-zone craps-prop" data-bet="anycraps">
+            <div class="craps-zone-label">ANY CRAPS</div>
+            <div class="craps-zone-sub">7:1</div>
+            <div class="craps-bet-amt" id="craps-bet-anycraps"></div>
+          </div>
+        </div>
+      </div>
+      <div class="craps-controls">
+        <div class="chip-selector">
+          <button class="chip-btn active" data-value="5"><span class="chip chip-5">5</span></button>
+          <button class="chip-btn" data-value="25"><span class="chip chip-25">25</span></button>
+          <button class="chip-btn" data-value="100"><span class="chip chip-100">100</span></button>
+          <button class="chip-btn" data-value="500"><span class="chip chip-500">500</span></button>
+        </div>
+        <div class="bet-actions">
+          <button class="btn-action btn-clear" id="craps-clear">Clear</button>
+          <button class="btn-action btn-deal" id="craps-roll">Roll Dice</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script nonce="${nonce}" src="${audioUri}"></script>
   <script nonce="${nonce}" src="${blackjackUri}"></script>
   <script nonce="${nonce}" src="${pokerUri}"></script>
@@ -550,6 +654,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <script nonce="${nonce}" src="${slotsUri}"></script>
   <script nonce="${nonce}" src="${rouletteUri}"></script>
   <script nonce="${nonce}" src="${paigowUri}"></script>
+  <script nonce="${nonce}" src="${crapsUri}"></script>
   <script nonce="${nonce}" src="${mainUri}"></script>
 </body>
 </html>`;

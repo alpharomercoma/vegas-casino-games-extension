@@ -82,6 +82,9 @@
       case 'paigow':
         window.VegasPaiGow.init(settings);
         break;
+      case 'craps':
+        window.VegasCraps.init(settings);
+        break;
     }
   }
 
@@ -194,6 +197,19 @@
         'Your High hand must always outrank your Low hand.',
         'Use the <b>House Way</b> button for an automatic optimal split.',
         'If the dealer has Ace-High (no pair) in their best hand, it\'s an automatic push.'
+      ]
+    },
+    craps: {
+      title: 'How to Play Craps',
+      rules: [
+        'Goal: Bet on the outcome of dice rolls. The shooter rolls two dice.',
+        '<b>Pass Line</b> — Wins on 7 or 11 (come-out), loses on 2, 3, or 12 (craps). Any other number sets the Point.',
+        '<b>Don\'t Pass</b> — Opposite of Pass Line. Wins on 2 or 3, pushes on 12, loses on 7 or 11.',
+        'Once a Point is set, Pass Line wins if the Point is rolled again before a 7. Seven-out loses.',
+        '<b>Come / Don\'t Come</b> — Like Pass/Don\'t Pass but placed after the Point is established.',
+        '<b>Place Bets</b> (4,5,6,8,9,10) — Wins when that number is rolled before a 7. Available during Point phase.',
+        '<b>Field</b> — One-roll bet. Wins on 2,3,4,9,10,11,12. The 2 pays 2:1, 12 pays 3:1.',
+        '<b>Any 7</b> — One-roll bet paying 4:1. <b>Any Craps</b> — One-roll bet on 2,3,12 paying 7:1.'
       ]
     }
   };
