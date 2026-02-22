@@ -1884,6 +1884,67 @@ body {
   position: relative;
 }
 
+/* ---------- DAILY CREDIT OVERLAY ---------- */
+.daily-credit-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.daily-credit-overlay.daily-credit-dismiss {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.daily-credit-content {
+  text-align: center;
+  padding: 32px 24px;
+  background: radial-gradient(ellipse at center, #2a1800 0%, #1a0f00 100%);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), 0 0 80px rgba(212, 175, 55, 0.1);
+  animation: slideUp 0.4s ease-out;
+  max-width: 280px;
+}
+
+.daily-credit-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.daily-credit-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.daily-credit-amount {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--gold-light);
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  animation: pulseWin 0.5s infinite alternate;
+  margin-bottom: 8px;
+}
+
+.daily-credit-msg {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.daily-credit-btn {
+  padding: 10px 32px !important;
+  font-size: 14px !important;
+}
+
 /* Responsive Pai Gow */
 @media (max-width: 280px) {
   .pg-dealer-area {

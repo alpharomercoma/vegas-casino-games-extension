@@ -93,6 +93,35 @@
     }
   }
 
+  // --- Daily Credit Notification ---
+  function showDailyCredit(amount) {
+    const overlay = document.createElement('div');
+    overlay.className = 'daily-credit-overlay';
+    overlay.innerHTML = `
+      <div class="daily-credit-content">
+        <div class="daily-credit-icon">&#127183;</div>
+        <div class="daily-credit-title">Daily Bonus!</div>
+        <div class="daily-credit-amount">+$${amount.toLocaleString()}</div>
+        <div class="daily-credit-msg">Come back tomorrow for more!</div>
+        <button class="btn-action btn-deal daily-credit-btn">Collect</button>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    VegasAudio.SFX.bigWin();
+
+    overlay.querySelector('.daily-credit-btn').onclick = () => {
+      overlay.classList.add('daily-credit-dismiss');
+      setTimeout(() => overlay.remove(), 300);
+    };
+    // Auto-dismiss after 5 seconds
+    setTimeout(() => {
+      if (overlay.parentNode) {
+        overlay.classList.add('daily-credit-dismiss');
+        setTimeout(() => overlay.remove(), 300);
+      }
+    }, 5000);
+  }
+
   // --- Event Listeners ---
   function setupEventListeners() {
     // Game cards
@@ -192,6 +221,10 @@
       case 'balance':
         balance = message.data;
         updateBalanceDisplay();
+        break;
+
+      case 'dailyCredit':
+        showDailyCredit(message.data);
         break;
     }
   });

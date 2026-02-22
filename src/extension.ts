@@ -70,12 +70,27 @@ function setupWebviewMessageHandler(webview: vscode.Webview, context: vscode.Ext
         break;
       }
       case 'getBalance': {
-        const balance = context.globalState.get<number>('vegasGames.balance');
+        let balance = context.globalState.get<number>('vegasGames.balance');
         const config = vscode.workspace.getConfiguration('vegasGames');
-        webview.postMessage({
-          type: 'balance',
-          data: balance ?? config.get('startingBalance', 1000)
-        });
+        if (balance === undefined) {
+          balance = config.get('startingBalance', 1000) as number;
+        }
+
+        // Daily credit: $1000 per day
+        const lastCreditDate = context.globalState.get<string>('vegasGames.lastCreditDate');
+        const today = new Date().toISOString().slice(0, 10);
+        let dailyCredited = false;
+        if (lastCreditDate !== today) {
+          balance += 1000;
+          await context.globalState.update('vegasGames.balance', balance);
+          await context.globalState.update('vegasGames.lastCreditDate', today);
+          dailyCredited = true;
+        }
+
+        webview.postMessage({ type: 'balance', data: balance });
+        if (dailyCredited) {
+          webview.postMessage({ type: 'dailyCredit', data: 1000 });
+        }
         break;
       }
       case 'resetBalance': {
