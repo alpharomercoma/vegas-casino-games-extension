@@ -348,8 +348,10 @@
   function init(settings) {
     rouletteType = settings.rouletteType || 'european';
     bets = {};
+    lastBets = {};
     history = [];
     spinning = false;
+    chipValue = 5;
 
     renderBoard();
     renderHistory();
@@ -373,8 +375,13 @@
     if (defaultChip) defaultChip.classList.add('active');
 
     document.getElementById('roulette-clear').onclick = () => {
+      if (spinning) return;
       bets = {};
       updateBetChips();
+      document.getElementById('roulette-result').textContent = '';
+      document.querySelectorAll('.rb-cell').forEach(el => el.classList.remove('winning-cell'));
+      document.getElementById('wheel-inner').textContent = '';
+      document.getElementById('wheel-inner').className = 'wheel-inner';
     };
 
     document.getElementById('roulette-spin').onclick = spinWheel;
