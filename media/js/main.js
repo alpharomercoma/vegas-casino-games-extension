@@ -122,6 +122,112 @@
     }, 5000);
   }
 
+  // --- Game Guides ---
+  const GAME_GUIDES = {
+    blackjack: {
+      title: 'How to Play Blackjack',
+      rules: [
+        'Goal: Get a hand value closer to 21 than the dealer without going over.',
+        'Number cards are worth their face value. Face cards (J, Q, K) are worth 10. Aces are worth 1 or 11.',
+        'Place your bet, then click Deal to receive 2 cards. The dealer also gets 2 cards (one face down).',
+        '<b>Hit</b> — Draw another card.',
+        '<b>Stand</b> — Keep your current hand.',
+        '<b>Double Down</b> — Double your bet, receive exactly one more card.',
+        '<b>Split</b> — If you have two cards of the same value, split them into two separate hands.',
+        'Blackjack (Ace + 10-value card) pays 3:2. Dealer must hit on soft 17.'
+      ]
+    },
+    poker: {
+      title: 'How to Play Texas Hold\'em',
+      rules: [
+        'Goal: Make the best 5-card hand using your 2 hole cards and 5 community cards.',
+        'Each hand starts with blinds ($5/$10). You and 3 AI opponents receive 2 cards each.',
+        'Betting rounds: <b>Preflop</b> → <b>Flop</b> (3 cards) → <b>Turn</b> (1 card) → <b>River</b> (1 card).',
+        '<b>Fold</b> — Give up your hand. <b>Check</b> — Pass (if no bet to call). <b>Call</b> — Match the current bet.',
+        '<b>Raise</b> — Increase the bet. <b>All In</b> — Bet all your chips.',
+        'Hand rankings (highest to lowest): Royal Flush, Straight Flush, Four of a Kind, Full House, Flush, Straight, Three of a Kind, Two Pair, One Pair, High Card.',
+        'Best hand at showdown wins the pot. Buy-in is $500 per session.'
+      ]
+    },
+    baccarat: {
+      title: 'How to Play Baccarat',
+      rules: [
+        'Goal: Bet on which hand (Player or Banker) will have a total closest to 9.',
+        'Card values: Face cards and 10s = 0, Aces = 1, all others = face value. Only the last digit of the total counts (e.g., 15 = 5).',
+        'Place bets on <b>Player</b> (1:1), <b>Banker</b> (0.95:1, 5% commission), or <b>Tie</b> (8:1).',
+        'Two cards are dealt to each side. A third card may be drawn automatically per standard Tableau rules.',
+        'A "Natural" (8 or 9) on the first two cards means no more cards are drawn.',
+        'On a Tie, Player and Banker bets push (returned). Tie bets win 8:1.'
+      ]
+    },
+    slots: {
+      title: 'How to Play Slots',
+      rules: [
+        'Goal: Match symbols on the center payline to win.',
+        'Set your bet amount with the +/- buttons, then press SPIN.',
+        'The center row (payline) determines wins. Match 3, 4, or 5 symbols from left to right.',
+        'The <b>WILD</b> symbol substitutes for any other symbol.',
+        'All 5 reels matching = <b>JACKPOT</b> (up to 1000x your bet)!',
+        'Higher value symbols: 7 (500x), Diamond (250x), Star (150x).',
+        'Check the paytable below the reels for all payout values.'
+      ]
+    },
+    roulette: {
+      title: 'How to Play Roulette',
+      rules: [
+        'Goal: Predict where the ball will land on the spinning wheel.',
+        'Select a chip value, then click on the betting board to place bets.',
+        '<b>Straight bet</b> (single number) — pays 35:1.',
+        '<b>Dozens</b> (1-12, 13-24, 25-36) and <b>Columns</b> — pay 2:1.',
+        '<b>Red/Black</b>, <b>Odd/Even</b>, <b>1-18/19-36</b> — pay 1:1.',
+        'You can place multiple bets on different positions before spinning.',
+        'European wheel has one zero (0). American wheel has two (0, 00) — slightly lower odds.'
+      ]
+    },
+    paigow: {
+      title: 'How to Play Pai Gow Poker',
+      rules: [
+        'Goal: Beat the dealer by splitting 7 cards into a 5-card "High" hand and a 2-card "Low" hand.',
+        'Both your High and Low hands must beat the dealer\'s respective hands to win.',
+        'If you win one and lose one, it\'s a push (bet returned). Dealer wins ties.',
+        'The Joker can complete a straight, flush, or straight flush. Otherwise, it\'s an Ace.',
+        'Your High hand must always outrank your Low hand.',
+        'Use the <b>House Way</b> button for an automatic optimal split.',
+        'If the dealer has Ace-High (no pair) in their best hand, it\'s an automatic push.'
+      ]
+    }
+  };
+
+  function showGuide(gameId) {
+    const guide = GAME_GUIDES[gameId];
+    if (!guide) return;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'guide-overlay';
+    overlay.innerHTML = `
+      <div class="guide-content">
+        <div class="guide-header">
+          <h3 class="guide-title">${guide.title}</h3>
+          <button class="guide-close">&times;</button>
+        </div>
+        <div class="guide-body">
+          ${guide.rules.map(r => `<div class="guide-rule">${r}</div>`).join('')}
+        </div>
+        <button class="btn-action btn-deal guide-got-it">Got It</button>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    VegasAudio.SFX.buttonClick();
+
+    const dismiss = () => {
+      overlay.classList.add('guide-dismiss');
+      setTimeout(() => overlay.remove(), 300);
+    };
+    overlay.querySelector('.guide-close').onclick = dismiss;
+    overlay.querySelector('.guide-got-it').onclick = dismiss;
+    overlay.onclick = (e) => { if (e.target === overlay) dismiss(); };
+  }
+
   // --- Event Listeners ---
   function setupEventListeners() {
     // Game cards
@@ -131,6 +237,13 @@
         VegasAudio.SFX.buttonClick();
         showScreen(game);
         initGame(game);
+      });
+    });
+
+    // Help/Guide buttons
+    document.querySelectorAll('.btn-help').forEach(btn => {
+      btn.addEventListener('click', () => {
+        showGuide(btn.dataset.game);
       });
     });
 

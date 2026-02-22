@@ -1983,6 +1983,108 @@ body {
   font-size: 14px !important;
 }
 
+/* ---------- HELP BUTTON ---------- */
+.btn-help {
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  transition: background var(--transition), color var(--transition);
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.btn-help:hover {
+  background: var(--gold);
+  color: var(--bg-primary);
+}
+
+/* ---------- GAME GUIDE OVERLAY ---------- */
+.guide-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease;
+  padding: 16px;
+}
+.guide-overlay.guide-dismiss {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.guide-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-lg);
+  max-width: 420px;
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+.guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(212,175,55,0.3);
+}
+.guide-title {
+  margin: 0;
+  font-size: 16px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.guide-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+.guide-close:hover {
+  color: var(--text-primary);
+}
+.guide-body {
+  padding: 12px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+.guide-rule {
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.guide-rule:last-child {
+  border-bottom: none;
+}
+.guide-rule b {
+  color: var(--gold-light);
+}
+.guide-got-it {
+  margin: 12px 16px 16px;
+  align-self: center;
+  padding: 8px 32px !important;
+  font-size: 13px !important;
+}
+
 /* Responsive Pai Gow */
 @media (max-width: 280px) {
   .pg-dealer-area {

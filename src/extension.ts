@@ -255,7 +255,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <div id="screen-blackjack" class="screen game-screen">
     <div class="screen-header">
       <button class="btn-back" data-target="lobby">&#8592; Lobby</button>
-      <h2>Blackjack</h2>
+      <h2>Blackjack</h2><button class="btn-help" data-game="blackjack" title="How to Play">?</button>
       <div class="header-balance">$<span class="hb-amount">1000</span></div>
     </div>
     <div class="blackjack-table">
@@ -299,7 +299,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <div id="screen-poker" class="screen game-screen">
     <div class="screen-header">
       <button class="btn-back" data-target="lobby">&#8592; Lobby</button>
-      <h2>Texas Hold'em</h2>
+      <h2>Texas Hold'em</h2><button class="btn-help" data-game="poker" title="How to Play">?</button>
       <div class="header-balance">$<span class="hb-amount">1000</span></div>
     </div>
     <div class="poker-table">
@@ -365,7 +365,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <div id="screen-baccarat" class="screen game-screen">
     <div class="screen-header">
       <button class="btn-back" data-target="lobby">&#8592; Lobby</button>
-      <h2>Baccarat</h2>
+      <h2>Baccarat</h2><button class="btn-help" data-game="baccarat" title="How to Play">?</button>
       <div class="header-balance">$<span class="hb-amount">1000</span></div>
     </div>
     <div class="baccarat-table">
@@ -424,7 +424,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <div id="screen-slots" class="screen game-screen">
     <div class="screen-header">
       <button class="btn-back" data-target="lobby">&#8592; Lobby</button>
-      <h2>Lucky Sevens Slots</h2>
+      <h2>Lucky Sevens Slots</h2><button class="btn-help" data-game="slots" title="How to Play">?</button>
       <div class="header-balance">$<span class="hb-amount">1000</span></div>
     </div>
     <div class="slots-machine">
@@ -464,7 +464,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <div id="screen-roulette" class="screen game-screen">
     <div class="screen-header">
       <button class="btn-back" data-target="lobby">&#8592; Lobby</button>
-      <h2>Roulette</h2>
+      <h2>Roulette</h2><button class="btn-help" data-game="roulette" title="How to Play">?</button>
       <div class="header-balance">$<span class="hb-amount">1000</span></div>
     </div>
     <div class="roulette-table">
@@ -497,7 +497,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <div id="screen-paigow" class="screen game-screen">
     <div class="screen-header">
       <button class="btn-back" data-target="lobby">&#8592; Lobby</button>
-      <h2>Face Up Pai Gow</h2>
+      <h2>Face Up Pai Gow</h2><button class="btn-help" data-game="paigow" title="How to Play">?</button>
       <div class="header-balance">$<span class="hb-amount">1000</span></div>
     </div>
     <div class="paigow-table">
