@@ -2,6 +2,10 @@
 
 A VS Code extension that lets you play classic Vegas games right in your editor. For entertainment purposes only — no real money involved.
 
+## Preview
+
+![Vegas Games Preview](media/preview.png)
+
 ## Games
 
 - **Blackjack** — Beat the dealer to 21. Supports hit, stand, double down, and split.
@@ -10,6 +14,8 @@ A VS Code extension that lets you play classic Vegas games right in your editor.
 - **Slots** — 5-reel slot machine with adjustable bet size and paytable display.
 - **Roulette** — European or American roulette with a full betting board.
 - **Pai Gow Poker** — Face-up 7-card split against the dealer with House Way option.
+- **Craps** — Dice table with Pass/Don't Pass, Come/Don't Come, Place, Field, and proposition bets.
+- **Dragon Tiger** — Fast high-card showdown with Dragon, Tiger, and Tie betting.
 
 ## Getting Started
 
@@ -18,6 +24,7 @@ A VS Code extension that lets you play classic Vegas games right in your editor.
 3. Pick a game from the lobby and start playing.
 
 Your chip balance persists across sessions automatically.
+You also receive a daily bonus of 1,000 chips when you open the extension on a new day.
 
 ## Settings
 
@@ -32,6 +39,7 @@ Open VS Code Settings and search for "Vegas Games" to configure:
 | Roulette Type | European | European (single zero) or American (double zero) |
 | Blackjack Decks | 6 | Number of decks (1, 2, 4, 6, or 8) |
 | Poker AI Difficulty | Normal | Easy, Normal, or Hard |
+| Slots Display Mode | Sequential | Reels stop one by one (Sequential) or all at once (Instant) |
 | Theme | Classic | Classic green felt, Neon Vegas, or Dark Luxury |
 | Auto-Save Balance | On | Save chip balance between sessions |
 
@@ -78,7 +86,9 @@ vegas-games-extension/
         ├── baccarat.js   Baccarat game logic
         ├── slots.js      Slots game logic
         ├── roulette.js   Roulette game logic
-        └── paigow.js     Pai Gow Poker game logic
+        ├── paigow.js     Pai Gow Poker game logic
+        ├── craps.js      Craps game logic
+        └── dragontiger.js Dragon Tiger game logic
 ```
 
 **Source maps:** `out/extension.js.map` maps `extension.js` back to `src/extension.ts`. Paths in the map are relative to the map file (`../src/extension.ts`).

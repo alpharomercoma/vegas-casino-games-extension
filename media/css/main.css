@@ -221,46 +221,59 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.35;
-  transition: opacity var(--transition);
+  opacity: 0.26;
+  filter: brightness(0.6) saturate(0.9) contrast(1.05);
+  transition: opacity var(--transition), filter var(--transition);
   z-index: 0;
 }
 .game-card:hover::before {
-  opacity: 0.55;
+  opacity: 0.36;
+  filter: brightness(0.68) saturate(0.95) contrast(1.08);
+}
+
+/* Global contrast scrim to keep text legible over bright image areas */
+.game-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.18) 36%, rgba(0, 0, 0, 0.78) 100%);
+  pointer-events: none;
 }
 
 /* Default themed gradients (replaceable with images) */
 .game-card[data-game="blackjack"]::before {
   background: linear-gradient(135deg, #1a5c32 0%, #0d3b1e 50%, #2e7d32 100%);
-  opacity: 0.5;
+  opacity: 0.34;
 }
 .game-card[data-game="poker"]::before {
   background: linear-gradient(135deg, #8b0000 0%, #4a0000 50%, #cc0000 100%);
-  opacity: 0.5;
+  opacity: 0.34;
 }
 .game-card[data-game="baccarat"]::before {
   background: linear-gradient(135deg, #8b6914 0%, #4a3600 50%, #d4af37 100%);
-  opacity: 0.5;
+  opacity: 0.34;
 }
 .game-card[data-game="slots"]::before {
   background: linear-gradient(135deg, #9b0058 0%, #5a0035 50%, #ff1493 100%);
-  opacity: 0.5;
+  opacity: 0.34;
 }
 .game-card[data-game="roulette"]::before {
   background: linear-gradient(135deg, #006994 0%, #003d5c 50%, #00bfff 100%);
-  opacity: 0.5;
+  opacity: 0.34;
 }
 .game-card[data-game="paigow"]::before {
   background: linear-gradient(135deg, #8b6c23 0%, #4a3a10 50%, #e8b84b 100%);
-  opacity: 0.5;
+  opacity: 0.34;
 }
 .game-card[data-game="craps"]::before {
   background: linear-gradient(135deg, #1a5c1a 0%, #0d3b0d 50%, #2e7d2e 100%);
-  opacity: 0.5;
+  opacity: 0.34;
 }
 .game-card[data-game="dragontiger"]::before {
   background: linear-gradient(135deg, #5c1a1a 0%, #3b0d0d 50%, #aa3333 100%);
-  opacity: 0.5;
+  opacity: 0.34;
 }
 
 /* Content overlay at bottom */
@@ -269,7 +282,7 @@ body {
   z-index: 1;
   width: 100%;
   padding: 8px 8px 10px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.85) 30%);
+  background: linear-gradient(transparent, rgba(0,0,0,0.93) 28%);
 }
 
 /* game-card hover/active enhanced below */
@@ -298,14 +311,16 @@ body {
 .game-card-title {
   font-size: 13px;
   font-weight: 700;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.9);
   position: relative;
   z-index: 1;
 }
 
 .game-card-desc {
   font-size: 10px;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
   position: relative;
   z-index: 1;
 }

@@ -131,6 +131,14 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   const crapsUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'craps.js'));
   const dragontigerUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'dragontiger.js'));
   const mainUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'main.js'));
+  const blackjackBgUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'game-bg', 'blackjack.png'));
+  const pokerBgUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'game-bg', 'poker.png'));
+  const baccaratBgUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'game-bg', 'baccarat.png'));
+  const slotsBgUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'game-bg', 'slots.png'));
+  const rouletteBgUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'game-bg', 'roulette.png'));
+  const paigowBgUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'game-bg', 'paigow-poker.png'));
+  const crapsBgUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'game-bg', 'craps.png'));
+  const dragontigerBgUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'game-bg', 'dragon-tiger.png'));
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -139,6 +147,16 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource} 'unsafe-inline'; script-src 'nonce-${nonce}'; font-src ${webview.cspSource}; img-src ${webview.cspSource} data:;">
   <link rel="stylesheet" href="${cssUri}">
+  <style>
+    .game-card[data-game="blackjack"]::before { background-image: url('${blackjackBgUri}'); background-size: cover; background-position: center; }
+    .game-card[data-game="poker"]::before { background-image: url('${pokerBgUri}'); background-size: cover; background-position: center; }
+    .game-card[data-game="baccarat"]::before { background-image: url('${baccaratBgUri}'); background-size: cover; background-position: center; }
+    .game-card[data-game="slots"]::before { background-image: url('${slotsBgUri}'); background-size: cover; background-position: center; }
+    .game-card[data-game="roulette"]::before { background-image: url('${rouletteBgUri}'); background-size: cover; background-position: center; }
+    .game-card[data-game="paigow"]::before { background-image: url('${paigowBgUri}'); background-size: cover; background-position: center; }
+    .game-card[data-game="craps"]::before { background-image: url('${crapsBgUri}'); background-size: cover; background-position: center; }
+    .game-card[data-game="dragontiger"]::before { background-image: url('${dragontigerBgUri}'); background-size: cover; background-position: center; }
+  </style>
   <title>Vegas Games</title>
 </head>
 <body>
