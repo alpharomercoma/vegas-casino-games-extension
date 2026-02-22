@@ -85,6 +85,9 @@
       case 'craps':
         window.VegasCraps.init(settings);
         break;
+      case 'dragontiger':
+        window.VegasDragonTiger.init(settings);
+        break;
     }
   }
 
@@ -210,6 +213,17 @@
         '<b>Place Bets</b> (4,5,6,8,9,10) — Wins when that number is rolled before a 7. Available during Point phase.',
         '<b>Field</b> — One-roll bet. Wins on 2,3,4,9,10,11,12. The 2 pays 2:1, 12 pays 3:1.',
         '<b>Any 7</b> — One-roll bet paying 4:1. <b>Any Craps</b> — One-roll bet on 2,3,12 paying 7:1.'
+      ]
+    },
+    dragontiger: {
+      title: 'How to Play Dragon Tiger',
+      rules: [
+        'Goal: Bet on which side — Dragon or Tiger — receives the higher card.',
+        'One card is dealt to each side. The higher card wins. Aces are low (value 1), Kings are high (value 13).',
+        '<b>Dragon / Tiger</b> — Pays 1:1. On a tie, you lose half your bet.',
+        '<b>Tie</b> — Both cards are the same rank. Pays 8:1.',
+        'Cards are dealt from an 8-deck shoe, shuffled when running low.',
+        'Dragon Tiger is one of the simplest and fastest casino card games!'
       ]
     }
   };

@@ -2085,6 +2085,146 @@ body {
   font-size: 13px !important;
 }
 
+/* ---------- DRAGON TIGER ---------- */
+.dt-table {
+  padding: 8px 4px;
+}
+.dt-cards-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 12px 0 8px;
+}
+.dt-side {
+  text-align: center;
+  flex: 1;
+}
+.dt-side-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.dt-vs {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-muted);
+  align-self: center;
+  margin-top: 20px;
+}
+.dt-card-slot {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dt-card {
+  width: 56px;
+  height: 80px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.dt-card.card-red {
+  background: #fff;
+  color: var(--card-red);
+}
+.dt-card.card-black {
+  background: #fff;
+  color: var(--card-black);
+}
+.dt-card-back {
+  background: linear-gradient(135deg, var(--chip-red), #800000);
+  color: #fff;
+  font-size: 24px;
+}
+.dt-card-rank {
+  font-size: 20px;
+  line-height: 1;
+}
+.dt-card-suit {
+  font-size: 18px;
+  line-height: 1;
+  margin-top: 2px;
+}
+.dt-card-reveal {
+  animation: dtReveal 0.4s ease;
+}
+@keyframes dtReveal {
+  0% { transform: rotateY(90deg) scale(0.8); }
+  100% { transform: rotateY(0deg) scale(1); }
+}
+.dt-card.dt-winner {
+  box-shadow: 0 0 16px var(--gold), 0 0 32px rgba(212,175,55,0.4);
+  transform: scale(1.08);
+}
+.dt-status {
+  text-align: center;
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--gold-light);
+  padding: 4px 8px;
+  margin-bottom: 8px;
+}
+.dt-bet-area {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.dt-zone {
+  flex: 1;
+  background: var(--felt-green);
+  border: 2px solid rgba(212,175,55,0.3);
+  border-radius: var(--radius);
+  padding: 12px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+.dt-zone:hover {
+  border-color: var(--gold);
+  background: var(--felt-dark);
+}
+.dt-zone-tie {
+  background: var(--baccarat-red);
+  flex: 0.7;
+}
+.dt-zone-tie:hover {
+  background: #a00000;
+}
+.dt-zone-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+}
+.dt-zone-payout {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.dt-bet-display {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 4px;
+  min-height: 14px;
+}
+.dt-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
 /* ---------- CRAPS ---------- */
 .craps-table {
   padding: 8px 4px;

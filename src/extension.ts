@@ -129,6 +129,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   const rouletteUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'roulette.js'));
   const paigowUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'paigow.js'));
   const crapsUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'craps.js'));
+  const dragontigerUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'dragontiger.js'));
   const mainUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'js', 'main.js'));
 
   return `<!DOCTYPE html>
@@ -186,6 +187,11 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
         <div class="game-card-icon">&#127922;</div>
         <div class="game-card-title">Craps</div>
         <div class="game-card-desc">Roll the dice</div>
+      </button>
+      <button class="game-card" data-game="dragontiger">
+        <div class="game-card-icon">&#128009;</div>
+        <div class="game-card-title">Dragon Tiger</div>
+        <div class="game-card-desc">High card showdown</div>
       </button>
     </div>
     <div class="lobby-footer">
@@ -549,6 +555,58 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
     </div>
   </div>
 
+  <!-- DRAGON TIGER SCREEN -->
+  <div id="screen-dragontiger" class="screen game-screen">
+    <div class="screen-header">
+      <button class="btn-back" data-target="lobby">&#8592; Lobby</button>
+      <h2>Dragon Tiger</h2><button class="btn-help" data-game="dragontiger" title="How to Play">?</button>
+      <div class="header-balance">$<span class="hb-amount">1000</span></div>
+    </div>
+    <div class="dt-table">
+      <div class="dt-cards-area">
+        <div class="dt-side">
+          <div class="dt-side-label">DRAGON</div>
+          <div class="dt-card-slot" id="dt-dragon-card"></div>
+        </div>
+        <div class="dt-vs">VS</div>
+        <div class="dt-side">
+          <div class="dt-side-label">TIGER</div>
+          <div class="dt-card-slot" id="dt-tiger-card"></div>
+        </div>
+      </div>
+      <div class="dt-status" id="dt-status"></div>
+      <div class="dt-bet-area">
+        <div class="dt-zone" data-bet="dragon">
+          <div class="dt-zone-label">DRAGON</div>
+          <div class="dt-zone-payout">1:1</div>
+          <div class="dt-bet-display" id="dt-bet-dragon"></div>
+        </div>
+        <div class="dt-zone dt-zone-tie" data-bet="tie">
+          <div class="dt-zone-label">TIE</div>
+          <div class="dt-zone-payout">8:1</div>
+          <div class="dt-bet-display" id="dt-bet-tie"></div>
+        </div>
+        <div class="dt-zone" data-bet="tiger">
+          <div class="dt-zone-label">TIGER</div>
+          <div class="dt-zone-payout">1:1</div>
+          <div class="dt-bet-display" id="dt-bet-tiger"></div>
+        </div>
+      </div>
+      <div class="dt-controls">
+        <div class="chip-selector">
+          <button class="chip-btn active" data-value="5"><span class="chip chip-5">5</span></button>
+          <button class="chip-btn" data-value="25"><span class="chip chip-25">25</span></button>
+          <button class="chip-btn" data-value="100"><span class="chip chip-100">100</span></button>
+          <button class="chip-btn" data-value="500"><span class="chip chip-500">500</span></button>
+        </div>
+        <div class="bet-actions">
+          <button class="btn-action btn-clear" id="dt-clear">Clear</button>
+          <button class="btn-action btn-deal" id="dt-deal">Deal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- CRAPS SCREEN -->
   <div id="screen-craps" class="screen game-screen">
     <div class="screen-header">
@@ -655,6 +713,7 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <script nonce="${nonce}" src="${rouletteUri}"></script>
   <script nonce="${nonce}" src="${paigowUri}"></script>
   <script nonce="${nonce}" src="${crapsUri}"></script>
+  <script nonce="${nonce}" src="${dragontigerUri}"></script>
   <script nonce="${nonce}" src="${mainUri}"></script>
 </body>
 </html>`;
