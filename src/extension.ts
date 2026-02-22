@@ -155,43 +155,59 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
     <div class="game-grid">
       <button class="game-card" data-game="blackjack">
         <div class="game-card-icon">&#9824;</div>
-        <div class="game-card-title">Blackjack</div>
-        <div class="game-card-desc">Beat the dealer to 21</div>
+        <div class="game-card-overlay">
+          <div class="game-card-title">Blackjack</div>
+          <div class="game-card-desc">Beat the dealer to 21</div>
+        </div>
       </button>
       <button class="game-card" data-game="poker">
         <div class="game-card-icon">&#9829;</div>
-        <div class="game-card-title">Texas Hold'em</div>
-        <div class="game-card-desc">No-limit poker</div>
+        <div class="game-card-overlay">
+          <div class="game-card-title">Texas Hold'em</div>
+          <div class="game-card-desc">No-limit poker</div>
+        </div>
       </button>
       <button class="game-card" data-game="baccarat">
         <div class="game-card-icon">&#9830;</div>
-        <div class="game-card-title">Baccarat</div>
-        <div class="game-card-desc">Player vs Banker</div>
+        <div class="game-card-overlay">
+          <div class="game-card-title">Baccarat</div>
+          <div class="game-card-desc">Player vs Banker</div>
+        </div>
       </button>
       <button class="game-card" data-game="slots">
         <div class="game-card-icon">&#127920;</div>
-        <div class="game-card-title">Slots</div>
-        <div class="game-card-desc">Spin to win</div>
+        <div class="game-card-overlay">
+          <div class="game-card-title">Slots</div>
+          <div class="game-card-desc">Spin to win</div>
+        </div>
       </button>
       <button class="game-card" data-game="roulette">
         <div class="game-card-icon">&#9898;</div>
-        <div class="game-card-title">Roulette</div>
-        <div class="game-card-desc">Place your bets</div>
+        <div class="game-card-overlay">
+          <div class="game-card-title">Roulette</div>
+          <div class="game-card-desc">Place your bets</div>
+        </div>
       </button>
       <button class="game-card" data-game="paigow">
         <div class="game-card-icon">&#127136;</div>
-        <div class="game-card-title">Pai Gow Poker</div>
-        <div class="game-card-desc">Face Up 7-card split</div>
+        <div class="game-card-overlay">
+          <div class="game-card-title">Pai Gow Poker</div>
+          <div class="game-card-desc">Face Up 7-card split</div>
+        </div>
       </button>
       <button class="game-card" data-game="craps">
         <div class="game-card-icon">&#127922;</div>
-        <div class="game-card-title">Craps</div>
-        <div class="game-card-desc">Roll the dice</div>
+        <div class="game-card-overlay">
+          <div class="game-card-title">Craps</div>
+          <div class="game-card-desc">Roll the dice</div>
+        </div>
       </button>
       <button class="game-card" data-game="dragontiger">
         <div class="game-card-icon">&#128009;</div>
-        <div class="game-card-title">Dragon Tiger</div>
-        <div class="game-card-desc">High card showdown</div>
+        <div class="game-card-overlay">
+          <div class="game-card-title">Dragon Tiger</div>
+          <div class="game-card-desc">High card showdown</div>
+        </div>
       </button>
     </div>
     <div class="lobby-footer">

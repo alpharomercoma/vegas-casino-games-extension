@@ -102,74 +102,146 @@ body {
 /* ---------- LOBBY ---------- */
 .lobby-header {
   text-align: center;
-  padding: 20px 8px 12px;
+  padding: 24px 8px 14px;
+  position: relative;
 }
 
 .lobby-title {
-  font-size: clamp(24px, 6vw, 42px);
+  font-size: clamp(28px, 7vw, 48px);
   font-weight: 900;
-  letter-spacing: 4px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+  letter-spacing: 6px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), #fff, var(--gold-light), var(--gold));
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-shadow: none;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+  filter: drop-shadow(0 2px 6px rgba(212,175,55,0.4));
+  animation: lobbyShimmer 4s ease-in-out infinite;
+}
+
+@keyframes lobbyShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .lobby-subtitle {
   font-size: clamp(10px, 3vw, 16px);
-  letter-spacing: 8px;
+  letter-spacing: 10px;
   color: var(--text-secondary);
-  margin-top: 2px;
+  margin-top: 4px;
+  text-transform: uppercase;
 }
 
 .balance-display {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--bg-surface);
+  background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(0,0,0,0.3));
   border: 1px solid var(--gold);
-  border-radius: 20px;
-  padding: 6px 16px;
-  margin-top: 12px;
+  border-radius: 24px;
+  padding: 8px 20px;
+  margin-top: 14px;
+  box-shadow: 0 2px 12px rgba(212,175,55,0.15), inset 0 1px 0 rgba(255,255,255,0.05);
 }
 
 .balance-label {
   font-size: 10px;
   letter-spacing: 2px;
   color: var(--gold);
+  font-weight: 600;
 }
 
 .balance-amount {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--gold-light);
+  text-shadow: 0 0 8px rgba(212,175,55,0.3);
 }
 
 /* Game Grid */
 .game-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 10px;
-  padding: 12px 4px;
+  gap: 12px;
+  padding: 14px 6px;
   flex: 1;
 }
 
 .game-card {
-  background: var(--bg-card);
   border: 1px solid #333;
   border-radius: var(--radius-lg);
-  padding: 16px 10px;
+  padding: 0;
   cursor: pointer;
   transition: all var(--transition);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  justify-content: flex-end;
   color: var(--text-primary);
   font-family: inherit;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Background image layer (dimmed) — replace background-image with real images */
+.game-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  transition: opacity var(--transition);
+  z-index: 0;
+}
+.game-card:hover::before {
+  opacity: 0.55;
+}
+
+/* Default themed gradients (replaceable with images) */
+.game-card[data-game="blackjack"]::before {
+  background: linear-gradient(135deg, #1a5c32 0%, #0d3b1e 50%, #2e7d32 100%);
+  opacity: 0.5;
+}
+.game-card[data-game="poker"]::before {
+  background: linear-gradient(135deg, #8b0000 0%, #4a0000 50%, #cc0000 100%);
+  opacity: 0.5;
+}
+.game-card[data-game="baccarat"]::before {
+  background: linear-gradient(135deg, #8b6914 0%, #4a3600 50%, #d4af37 100%);
+  opacity: 0.5;
+}
+.game-card[data-game="slots"]::before {
+  background: linear-gradient(135deg, #9b0058 0%, #5a0035 50%, #ff1493 100%);
+  opacity: 0.5;
+}
+.game-card[data-game="roulette"]::before {
+  background: linear-gradient(135deg, #006994 0%, #003d5c 50%, #00bfff 100%);
+  opacity: 0.5;
+}
+.game-card[data-game="paigow"]::before {
+  background: linear-gradient(135deg, #8b6c23 0%, #4a3a10 50%, #e8b84b 100%);
+  opacity: 0.5;
+}
+.game-card[data-game="craps"]::before {
+  background: linear-gradient(135deg, #1a5c1a 0%, #0d3b0d 50%, #2e7d2e 100%);
+  opacity: 0.5;
+}
+.game-card[data-game="dragontiger"]::before {
+  background: linear-gradient(135deg, #5c1a1a 0%, #3b0d0d 50%, #aa3333 100%);
+  opacity: 0.5;
+}
+
+/* Content overlay at bottom */
+.game-card-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 8px 8px 10px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85) 30%);
 }
 
 /* game-card hover/active enhanced below */
@@ -177,23 +249,37 @@ body {
 .game-card-icon {
   font-size: clamp(28px, 8vw, 40px);
   line-height: 1;
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+  flex: 1;
+  display: flex;
+  align-items: center;
 }
 
-.game-card[data-game="blackjack"] .game-card-icon { color: #2e7d32; }
-.game-card[data-game="poker"] .game-card-icon { color: var(--chip-red); }
-.game-card[data-game="baccarat"] .game-card-icon { color: var(--gold); }
-.game-card[data-game="slots"] .game-card-icon { color: var(--neon-pink); }
-.game-card[data-game="roulette"] .game-card-icon { color: var(--neon-blue); }
-.game-card[data-game="paigow"] .game-card-icon { color: #e8b84b; }
+.game-card[data-game="blackjack"] .game-card-icon { color: #4caf50; }
+.game-card[data-game="poker"] .game-card-icon { color: #ff5252; }
+.game-card[data-game="baccarat"] .game-card-icon { color: var(--gold-light); }
+.game-card[data-game="slots"] .game-card-icon { color: #ff69b4; }
+.game-card[data-game="roulette"] .game-card-icon { color: #64d8ff; }
+.game-card[data-game="paigow"] .game-card-icon { color: #f0d060; }
+.game-card[data-game="craps"] .game-card-icon { color: #81c784; }
+.game-card[data-game="dragontiger"] .game-card-icon { color: #ff8a80; }
 
 .game-card-title {
   font-size: 13px;
   font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  position: relative;
+  z-index: 1;
 }
 
 .game-card-desc {
   font-size: 10px;
   color: var(--text-secondary);
+  position: relative;
+  z-index: 1;
 }
 
 /* Lobby Footer */
@@ -206,9 +292,10 @@ body {
 }
 
 .btn-settings, .btn-reset {
-  background: var(--bg-surface);
+  background: linear-gradient(180deg, #333, var(--bg-surface));
   border: 1px solid #444;
   color: var(--text-secondary);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
   padding: 6px 14px;
   border-radius: 16px;
   cursor: pointer;
@@ -226,8 +313,9 @@ body {
   text-align: center;
   font-size: 9px;
   color: var(--text-muted);
-  padding: 4px 0 8px;
+  padding: 8px 0 12px;
   letter-spacing: 1px;
+  opacity: 0.6;
 }
 
 /* ---------- SCREEN HEADER ---------- */
@@ -502,7 +590,7 @@ body {
 
 /* ---------- ACTION BUTTONS ---------- */
 .btn-action {
-  padding: 8px 16px;
+  padding: 10px 18px;
   border: none;
   border-radius: var(--radius);
   cursor: pointer;
@@ -513,23 +601,27 @@ body {
   color: #fff;
   text-transform: uppercase;
   letter-spacing: 1px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
 }
 
 .btn-action:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .btn-action:hover:not(:disabled) {
-  filter: brightness(1.15);
-  transform: translateY(-1px);
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
 }
 
 .btn-action:active:not(:disabled) {
   transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
 }
 
-.btn-deal { background: var(--btn-hit); }
+.btn-deal { background: linear-gradient(180deg, #34c759, var(--btn-hit)); }
 .btn-hit { background: var(--btn-hit); }
 .btn-stand { background: var(--btn-stand); }
 .btn-double { background: var(--info); }
@@ -1644,8 +1736,8 @@ body {
 /* Game card hover - enhanced with glow */
 .game-card:hover {
   border-color: var(--gold);
-  transform: translateY(-4px);
-  box-shadow: 0 6px 24px rgba(212, 175, 55, 0.2), 0 0 0 1px rgba(212,175,55,0.1);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 28px rgba(212, 175, 55, 0.25), 0 0 0 1px rgba(212,175,55,0.15);
 }
 
 .game-card:active {
@@ -1857,10 +1949,6 @@ body {
 }
 
 /* Lobby title enhanced glow */
-.lobby-title {
-  filter: drop-shadow(0 2px 6px rgba(212,175,55,0.4));
-}
-
 /* Enhanced playing card look */
 .playing-card {
   box-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.3);
