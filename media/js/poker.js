@@ -29,6 +29,9 @@
   let minRaise = BIG_BLIND;
   let buyIn = 500;
   let sessionActive = false;
+  let prevCommunityCount = 0;
+  let prevPlayerCardCount = 0;
+  let prevOppCardCounts = new Array(NUM_OPPONENTS).fill(0);
 
   function createDeck() {
     const d = [];
@@ -49,6 +52,12 @@
   }
 
   function drawCard() { return deck.pop(); }
+
+  function resetCardAnimationTracking() {
+    prevCommunityCount = 0;
+    prevPlayerCardCount = 0;
+    prevOppCardCounts = new Array(NUM_OPPONENTS).fill(0);
+  }
 
   function renderCard(card, faceDown, small, animated) {
     const animCls = animated ? ' poker-deal-anim' : '';
@@ -258,7 +267,11 @@
     for (let i = 0; i < NUM_OPPONENTS; i++) {
       const opp = players[i + 1];
       const el = document.getElementById('poker-opp-' + i);
-      if (!opp) { el.style.display = 'none'; continue; }
+      if (!opp) {
+        el.style.display = 'none';
+        prevOppCardCounts[i] = 0;
+        continue;
+      }
       el.style.display = '';
       el.classList.toggle('folded', opp.folded);
       el.classList.toggle('active-turn', currentPlayerIdx === i + 1 && stage !== 'prestart' && stage !== 'showdown');
@@ -267,47 +280,47 @@
       nameEl.innerHTML = opp.name + (dealerIdx === i + 1 ? ' <span class="poker-dealer-btn">D</span>' : '');
 
       const cardsEl = el.querySelector('.seat-cards');
+      let visibleOppCardCount = 0;
       if (opp.folded || stage === 'prestart') {
         cardsEl.innerHTML = '';
       } else if (stage === 'showdown' && !opp.folded) {
-        cardsEl.innerHTML = opp.cards.map(c => renderCard(c, false, true, true)).join('');
+        visibleOppCardCount = opp.cards.length;
+        const shouldAnimate = visibleOppCardCount > prevOppCardCounts[i];
+        cardsEl.innerHTML = opp.cards.map(c => renderCard(c, false, true, shouldAnimate)).join('');
       } else if (opp.cards.length > 0) {
-        cardsEl.innerHTML = opp.cards.map(() => renderCard(null, true, true, true)).join('');
+        visibleOppCardCount = opp.cards.length;
+        const shouldAnimate = visibleOppCardCount > prevOppCardCounts[i];
+        cardsEl.innerHTML = opp.cards.map(() => renderCard(null, true, true, shouldAnimate)).join('');
       }
+      prevOppCardCounts[i] = visibleOppCardCount;
 
       el.querySelector('.seat-chips').textContent = '$' + opp.chips;
       const actionEl = el.querySelector('.seat-action');
-      const prevAction = actionEl.textContent;
       actionEl.textContent = opp.lastAction || '';
-      if (opp.lastAction && opp.lastAction !== prevAction) {
-        actionEl.classList.remove('poker-action-anim');
-        void actionEl.offsetWidth;
-        actionEl.classList.add('poker-action-anim');
-      }
     }
 
     // Community cards
     const commEl = document.getElementById('poker-community-cards');
-    commEl.innerHTML = communityCards.map(c => renderCard(c, false, false, true)).join('');
+    const animateCommunity = communityCards.length > prevCommunityCount;
+    commEl.innerHTML = communityCards.map(c => renderCard(c, false, false, animateCommunity)).join('');
+    prevCommunityCount = communityCards.length;
 
     // Pot
     const potEl = document.getElementById('poker-pot');
-    const prevPot = potEl.textContent;
     potEl.textContent = pot;
-    if (String(pot) !== prevPot && pot > 0) {
-      potEl.parentElement.classList.remove('poker-pot-anim');
-      void potEl.parentElement.offsetWidth;
-      potEl.parentElement.classList.add('poker-pot-anim');
-    }
 
     // Player
     const player = players[0];
     const playerCardsEl = document.getElementById('poker-player-cards');
+    let visiblePlayerCardCount = 0;
     if (player.cards.length > 0 && !player.folded) {
-      playerCardsEl.innerHTML = player.cards.map(c => renderCard(c, false, false, true)).join('');
+      visiblePlayerCardCount = player.cards.length;
+      const animatePlayerCards = visiblePlayerCardCount > prevPlayerCardCount;
+      playerCardsEl.innerHTML = player.cards.map(c => renderCard(c, false, false, animatePlayerCards)).join('');
     } else {
       playerCardsEl.innerHTML = '';
     }
+    prevPlayerCardCount = visiblePlayerCardCount;
     document.getElementById('poker-player-chips').textContent = player.chips;
 
     const playerSeat = document.getElementById('poker-player');
@@ -419,6 +432,7 @@
     currentPlayerIdx = (bbIdx + 1) % players.length;
     lastRaiser = bbIdx;
 
+    resetCardAnimationTracking();
     renderUI();
     VegasAudio.SFX.cardDeal();
 
@@ -696,6 +710,7 @@
   function init(settings) {
     difficulty = settings.pokerDifficulty || 'normal';
     stage = 'prestart';
+    resetCardAnimationTracking();
     initPlayers();
     renderUI();
 
@@ -709,6 +724,7 @@
     document.getElementById('poker-raise-cancel').onclick = cancelRaise;
     document.getElementById('poker-next-hand').onclick = () => {
       stage = 'prestart';
+      resetCardAnimationTracking();
       renderUI();
       startHand();
     };

@@ -145,11 +145,16 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
   <!-- LOBBY -->
   <div id="screen-lobby" class="screen active">
     <div class="lobby-header">
-      <h1 class="lobby-title">VEGAS</h1>
-      <p class="lobby-subtitle">GAMES</p>
-      <div class="balance-display" id="lobby-balance">
-        <span class="balance-label">CHIPS</span>
-        <span class="balance-amount" id="balance-amount">$1,000</span>
+      <div class="lobby-header-left">
+        <h1 class="lobby-title">Vegas Games</h1>
+        <div class="balance-display" id="lobby-balance">
+          <span class="balance-label">CHIPS</span>
+          <span class="balance-amount" id="balance-amount">$1,000</span>
+        </div>
+      </div>
+      <div class="lobby-header-actions">
+        <button class="btn-settings" id="btn-settings" title="Settings">&#9881; Settings</button>
+        <button class="btn-reset" id="btn-reset-balance" title="Reset Balance">&#8635; Reset Chips</button>
       </div>
     </div>
     <div class="game-grid">
@@ -209,10 +214,6 @@ function getWebviewContent(webview: vscode.Webview, extensionUri: vscode.Uri, co
           <div class="game-card-desc">High card showdown</div>
         </div>
       </button>
-    </div>
-    <div class="lobby-footer">
-      <button class="btn-settings" id="btn-settings" title="Settings">&#9881; Settings</button>
-      <button class="btn-reset" id="btn-reset-balance" title="Reset Balance">&#8635; Reset Chips</button>
     </div>
     <div class="disclaimer">For entertainment only. No real money.</div>
   </div>

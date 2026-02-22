@@ -94,6 +94,13 @@ body {
   display: flex;
 }
 
+/* Ensure long lobby content remains reachable in narrow sidebar webviews. */
+#screen-lobby {
+  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
@@ -101,23 +108,32 @@ body {
 
 /* ---------- LOBBY ---------- */
 .lobby-header {
-  text-align: center;
-  padding: 24px 8px 14px;
-  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px 10px;
+}
+
+.lobby-header-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
 }
 
 .lobby-title {
-  font-size: clamp(28px, 7vw, 48px);
-  font-weight: 900;
-  letter-spacing: 6px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-light), #fff, var(--gold-light), var(--gold));
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: clamp(16px, 4.3vw, 20px);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--gold-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.1;
   text-shadow: none;
-  filter: drop-shadow(0 2px 6px rgba(212,175,55,0.4));
-  animation: lobbyShimmer 4s ease-in-out infinite;
 }
 
 @keyframes lobbyShimmer {
@@ -136,27 +152,36 @@ body {
 .balance-display {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(0,0,0,0.3));
-  border: 1px solid var(--gold);
-  border-radius: 24px;
-  padding: 8px 20px;
-  margin-top: 14px;
-  box-shadow: 0 2px 12px rgba(212,175,55,0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+  gap: 6px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 14px;
+  padding: 3px 8px;
+  margin-top: 0;
+  box-shadow: none;
+  white-space: nowrap;
 }
 
 .balance-label {
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 2px;
   color: var(--gold);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .balance-amount {
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--gold-light);
-  text-shadow: 0 0 8px rgba(212,175,55,0.3);
+  text-shadow: none;
+}
+
+.lobby-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 /* Game Grid */
@@ -165,7 +190,10 @@ body {
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 12px;
   padding: 14px 6px;
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start;
 }
 
 .game-card {
@@ -282,15 +310,6 @@ body {
   z-index: 1;
 }
 
-/* Lobby Footer */
-.lobby-footer {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  padding: 8px;
-  flex-wrap: wrap;
-}
-
 .btn-settings, .btn-reset {
   background: linear-gradient(180deg, #333, var(--bg-surface));
   border: 1px solid #444;
@@ -307,6 +326,13 @@ body {
 .btn-settings:hover, .btn-reset:hover {
   border-color: var(--gold);
   color: var(--gold);
+}
+
+.lobby-header-actions .btn-settings,
+.lobby-header-actions .btn-reset {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
 }
 
 .disclaimer {
@@ -866,26 +892,9 @@ body {
 .poker-deal-anim:nth-child(4) { animation-delay: 0.24s; }
 .poker-deal-anim:nth-child(5) { animation-delay: 0.32s; }
 
-@keyframes pokerActionPop {
-  0% { opacity: 0; transform: translateY(4px) scale(0.8); }
-  50% { opacity: 1; transform: translateY(-2px) scale(1.1); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 .poker-action-anim {
-  animation: pokerActionPop 0.35s ease-out;
-  color: var(--gold-light) !important;
+  color: var(--gold-light);
   font-weight: 700;
-}
-
-@keyframes potPulse {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.15); color: #fff; }
-  100% { transform: scale(1); }
-}
-
-.poker-pot-anim {
-  animation: potPulse 0.4s ease-out;
 }
 
 #poker-result-text {
@@ -1587,9 +1596,21 @@ body {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .lobby-header { padding: 28px 16px 16px; }
+  .lobby-header { padding: 10px 6px 12px; }
 
   .screen { padding: 12px; }
+}
+
+@media (max-width: 360px) {
+  .lobby-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .lobby-header-actions {
+    justify-content: flex-end;
+  }
 }
 
 /* ---------- SCROLLBAR ---------- */
